@@ -1,19 +1,180 @@
+<a id="arabic"></a>
+
 <div align="center">
 
-<img src="docs/images/dawa-banner.svg" alt="DAWA — A bilingual pharmacy assistant" width="100%" />
+<img src="docs/images/dawa-banner.svg" alt="دواء — مساعد صيدلية بالعربية والإنجليزية" width="100%" />
 
 # دواء · DAWA
 
-**Check a price, track an order, or find the policy behind an answer.**
+**اعرف سعر المنتج، وتتبّع طلبك، وراجع السياسة التي يستند إليها الرد.**
 
-العربية & English · OpenAI and Gemini · SDAIA LLM Engineering project
+العربية والإنجليزية · OpenAI وGemini · مشروع هندسة تطبيقات النماذج اللغوية الكبيرة في أكاديمية سدايا
 
-[**Try DAWA ↗**](https://dawa-sdaia.mithaq-app.workers.dev/) · [**Explore the notebook**](labs/DAWA_SDAIA_LAP3.ipynb) · [**بالعربية**](#بالعربية)
+[**جرّب دواء ↗**](https://dawa-sdaia.mithaq-app.workers.dev/) · [**استعرض اللاب**](labs/DAWA_SDAIA_LAP3.ipynb) · [**English ↓**](#english)
 
 ![JavaScript](https://img.shields.io/badge/JavaScript-171821?style=flat-square&logo=javascript&logoColor=FFBB7C)
 ![Node.js](https://img.shields.io/badge/Node.js-171821?style=flat-square&logo=nodedotjs&logoColor=FFBB7C)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare_Workers-171821?style=flat-square&logo=cloudflareworkers&logoColor=FFBB7C)
 ![Jupyter](https://img.shields.io/badge/Jupyter-171821?style=flat-square&logo=jupyter&logoColor=FFBB7C)
+
+</div>
+
+<div dir="rtl">
+
+## فكرة المشروع
+
+«كم سعر علبتين؟» سؤال يجيب عنه سجل المنتجات. أما «هل أقدر أسترجع المبلغ؟» فإجابته في سياسات الصيدلية.
+
+يستقبل **دواء** السؤالين في المحادثة نفسها، لكن مصدر الإجابة يختلف. يختار النموذج اللغوي الأداة المناسبة، ثم يبحث التطبيق في السجلات أو يسترجع فقرات من السياسات ويعرض مصدر الإجابة مع الرد.
+
+## التجربة المباشرة
+
+[**افتح دواء ↗**](https://dawa-sdaia.mithaq-app.workers.dev/) وجرّب الأسئلة التالية بعد توصيل أحد النماذج:
+
+| اسأل | ما الذي تلاحظه؟ |
+| --- | --- |
+| كم سعر علبتين بنادول؟ | سعر العلبة الافتراضي 12 ريالًا، فيكون الإجمالي 24 ريالًا. |
+| وين طلبي 1002؟ | يبيّن سجل الطلبات أن الطلب متأخر. |
+| كم المدة المسموحة لطلب الاسترداد؟ | افتح تفاصيل الإجابة وقارن المرجع المذكور بنص السياسة في قائمة السياسات. |
+| طلبي 1002 تأخر وأبي أسترجع المبلغ | راجع رقم الطلب ونوع الشكوى وطلب الاسترداد قبل التأكيد. |
+
+**جرّب تغيير البيانات:** افتح قائمة ☰ ثم «قاعدة البيانات»، وغيّر سعر علبة بنادول إلى 15 ريالًا. أعد السؤال الأول. المفترض أن يصبح الإجمالي 30 ريالًا دون إعادة تدريب النموذج. تبقى التعديلات في جلسة علامة التبويب الحالية فقط.
+
+> **تجربة تعليمية:** المنتجات والأسعار والطلبات والسياسات افتراضية. تأكيد الشكوى يضيفها إلى قائمة مراجعة تجريبية فقط. لا تُرسل إلى صيدلي ولا تُسترد مبالغ فعلية. لا تُدخل معلومات شخصية أو طبية. لا يقدّم دواء استشارات طبية.
+
+## ماذا يمكنك أن تفعل؟
+
+- **اسأل بالعربية أو الإنجليزية.** غيّر لغة الواجهة من القائمة. يوحّد التطبيق بعض صيغ الكتابة العربية قبل مطابقة النصوص.
+- **استعلم عن المنتجات والطلبات.** تحقّق من المخزون، واحسب الإجمالي، أو تتبّع الطلبات التجريبية من 1001 إلى 1004.
+- **راجع السياسات.** ابحث في دليل الصيدلية وقارن المرجع المذكور في الإجابة بالفقرة الأصلية.
+- **راجع الشكوى.** أكّد بيانات التذكرة أو ألغها. إذا نقصت معلومة، قد يطرح المساعد سؤالًا إضافيًا.
+- **افحص تفاصيل الرد.** اختر OpenAI أو Gemini، ثم افتح التفاصيل لمعرفة الأداة المستخدمة وزمن الاستجابة وعدد المحاولات واستهلاك التوكنات عند توفّرها.
+
+**مسار السؤال:** طرح السؤال ← اختيار الأداة ← التحقّق من المصدر ← الإجابة أو طلب المراجعة
+
+## لقطات الشاشة
+
+<table>
+  <tr>
+    <td width="50%"><a href="docs/images/home.png"><img src="docs/images/home.png" alt="صفحة دواء بالعربية مع حقل السؤال والاختصارات" width="100%" /></a><br /><sub>ابدأ بسؤال مقترح بالعربية.</sub></td>
+    <td width="50%"><a href="docs/images/lang.png"><img src="docs/images/lang.png" alt="واجهة دواء بالإنجليزية وقائمة النماذج" width="100%" /></a><br /><sub>غيّر اللغة إلى الإنجليزية واختر النموذج.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><a href="docs/images/policy.png"><img src="docs/images/policy.png" alt="سياسات الصيدلية وأرقام المراجع" width="100%" /></a><br /><sub>اقرأ نص السياسة وتحقّق من مرجعها.</sub></td>
+    <td width="50%"><a href="docs/images/db.png"><img src="docs/images/db.png" alt="جدول أسعار المنتجات والكميات المتاحة" width="100%" /></a><br /><sub>عدّل الأسعار والكميات لجلستك الحالية.</sub></td>
+  </tr>
+</table>
+
+## نظام التصميم
+
+**كحلي داكن وعنبر وأبيض دافئ.** تميّز الكبسولة المضيئة شاشة البداية، ويبرز اللون العنبري زر الإرسال. تضم القائمة أدوات المخزون والسياسات.
+
+![ألوان واجهة دواء](docs/images/dawa-palette.svg)
+
+| اللون | الرمز | الاستخدام |
+| --- | --- | --- |
+| كحلي داكن | `#090A10` | خلفية المحادثة |
+| فحمي | `#14151D` | النوافذ والتفاصيل |
+| رمادي داكن | `#171821` | عناصر التحكّم |
+| عنبري | `#FFBB7C` | الإجراءات الرئيسية |
+| أبيض دافئ | `#FAF7F2` | النصوص |
+
+**الخطوط:** تستخدم الواجهة خط ثمانية إذا كان مثبتًا على الجهاز، وإلا تستخدم Arial أو خط النظام غير المذيّل. تظهر اللقطات بخط ثمانية، ولا تتضمن الحزمة ملفات الخط.
+
+## التقنيات المستخدمة
+
+| الطبقة | التقنيات |
+| --- | --- |
+| الواجهة | HTML وCSS وJavaScript، مع دعم اتجاهَي الكتابة |
+| بيانات الجلسة | تخزين المتصفح `sessionStorage` وسجلات افتراضية أولية |
+| واجهة البرمجة | Node.js محليًا وCloudflare Workers للنشر |
+| النماذج اللغوية | OpenAI وGemini، واستدعاء الأدوات وJSON Schema وبث الرد تدريجيًا |
+| الاسترجاع | توحيد النص العربي وترتيب النتائج بالكلمات المفتاحية عبر BM25 ومراجع الفقرات |
+| اللابات | Python وJupyter وpandas وPydantic وTransformers |
+
+## نظرة تقنية
+
+```mermaid
+flowchart TD
+  Q["سؤال المستخدم"] --> R["فحص نطاق السؤال واختيار الأداة"]
+  R --> D["البحث في المخزون أو الطلبات"]
+  R --> P["البحث في السياسات باستخدام BM25"]
+  R --> T["التحقق من حقول الشكوى"]
+  D --> A["الإجابة من البيانات المسترجعة"]
+  P --> A
+  T --> C["طلب التأكيد"]
+  C -->|تأكيد| H["قائمة المراجعة في الجلسة"]
+  R -->|تحتاج إلى مراجعة| H
+```
+
+ينفّذ المتصفح عمليات البحث في بيانات الجلسة، بينما يحتفظ الخادم بمفاتيح المزوّدين ويتحقّق من مدخلات الأدوات. يمكن التحقّق من أن المرجع المذكور كان ضمن الفقرات المقدّمة للنموذج، لكن ذلك لا يثبت صحة كل ادعاء في الرد. يستخدم الموقع البحث بالكلمات المفتاحية، أما دمج نتائج البحث الهجين فهو تمرين مستقل في اللاب.
+
+| الملف | المسؤولية |
+| --- | --- |
+| [index.html](index.html) و[theme.css](theme.css) | تخطيط المحادثة وعناصر التحكّم والمظهر |
+| [app.js](app.js) و[locale.js](locale.js) | سجلات الجلسة والبحث في السياسات وإعدادات اللغة ومسار الشكاوى |
+| [router.js](router.js) | اختيار المزوّد وبث الرد وإعادة المحاولة |
+| [api/chat.js](api/chat.js) | طلبات المزوّدين وتعريف الأدوات والتحقّق من المدخلات وتسجيل الاستهلاك |
+| [local.cjs](local.cjs) و[build.py](build.py) | خادم HTTP المحلي وتجهيز نسخة Cloudflare Worker |
+| [DAWA_SDAIA_LAP3.ipynb](labs/DAWA_SDAIA_LAP3.ipynb) | تكلفة التوكنات ومخططات البيانات ومحاولات التصحيح وتقييم الاسترجاع وفحص المراجع |
+
+### الاختبارات
+
+شغّل الأوامر التالية من المجلد الرئيسي للمستودع باستخدام Python 3 وNode.js 24:
+
+```sh
+python build.py
+node tests/stream.mjs
+node tests/schema.mjs
+```
+
+تحاكي الاختبارات ردود المزوّدين وتفحص البث والانتقال إلى نموذج بديل وقبول المخرجات الصحيحة ورفض الخاطئة عند اختيار الأدوات وإنشاء التذاكر. لا تحتاج إلى مفاتيح API ولا تتحقّق من توفر خدمات المزوّدين فعليًا.
+
+## تشغيل المشروع
+
+لا تحتاج إلى بناء الواجهة أو تثبيت حزم npm. شغّل الأوامر من المجلد الرئيسي للمستودع:
+
+```sh
+cp .env.example .env
+# أدخل المفتاح ومعرّف النموذج لمزوّد واحد على الأقل قبل تشغيل الخادم
+node --env-file-if-exists=.env local.cjs
+```
+
+على Windows، انسخ ملف `.env.example` باسم `.env`، وأدخل الإعدادات ثم انقر مرتين على `start.cmd`. افتح [الموقع المحلي](http://127.0.0.1:3000). يمكنك تصفّح الواجهة دون إعداد مزوّد، لكن طلبات المحادثة العادية ستذهب إلى قائمة المراجعة التجريبية.
+
+| الإعداد | القيمة |
+| --- | --- |
+| `OPENAI_API_KEY` و`OPENAI_MODEL` | مفتاح الخادم ومعرّف نموذج متاح لحسابك يدعم استدعاء الأدوات |
+| `GEMINI_API_KEY` و`GEMINI_MODEL` | مفتاح الخادم ومعرّف نموذج مدعوم دون البادئة `models/` |
+| `OPENAI_IN` و`OPENAI_OUT` و`GEMINI_IN` و`GEMINI_OUT` | أسعار اختيارية للإدخال والإخراج بالدولار لكل **مليون توكن** |
+
+استبدل معرّفات النماذج التجريبية عند الحاجة. تستخدم الواجهة أسعارًا توضيحية في `app.js` للنموذجين المذكورين، فحدّثها عند تغيّر الأسعار. تقدّر التكلفة المعروضة توليد الإجابة فقط، ولا تشمل كل نفقات التوجيه وإعادة المحاولة والاستدعاءات الأخرى. لا تضع المفاتيح في Git أو كود المتصفح.
+
+**النشر على Cloudflare Workers:** شغّل `python build.py` وانشر ملف `cf.mjs` الناتج بصيغة Module Worker. احفظ المفاتيح ضمن أسرار Worker ومعرّفات النماذج والأسعار ضمن متغيّرات البيئة. أعد البناء بعد تعديل المصدر، واضبط حدود الإنفاق وصلاحيات الوصول قبل مشاركة رابط عام.
+
+**تشغيل اللاب:** افتح [دفتر التمارين](labs/DAWA_SDAIA_LAP3.ipynb) في Colab أو Jupyter باستخدام Python 3.10 أو أحدث وpandas وPydantic 2. شغّل الخلايا بالترتيب. تثبّت الخلية الأولى مكتبة Transformers وتحمّل أداة تقسيم النص إلى توكنات. الأسعار أمثلة تعليمية وليست أسعارًا مباشرة من المزوّدين.
+
+## فريق المشروع
+
+| الاسم | الدور | التواصل |
+| --- | --- | --- |
+| Anas Almuziel | مطوّر | [لينكدإن](https://www.linkedin.com/in/anas-almuziel-a891733ab/) |
+
+</div>
+
+---
+
+<a id="english"></a>
+
+<div align="center">
+
+# DAWA · دواء
+
+**Check a price, track an order, or find the policy behind an answer.**
+
+العربية & English · OpenAI and Gemini · SDAIA LLM Engineering project
+
+[**Try DAWA ↗**](https://dawa-sdaia.mithaq-app.workers.dev/) · [**Explore the notebook**](labs/DAWA_SDAIA_LAP3.ipynb) · [**العربية ↑**](#arabic)
 
 </div>
 
@@ -29,10 +190,10 @@ DAWA gives both questions the same chat interface, but uses different sources to
 
 | Ask | What to look for |
 | --- | --- |
-| كم سعر علبتين بنادول؟ | At the default price of SAR 12 per pack, two packs cost SAR 24. |
-| وين طلبي 1002؟ | The order record shows a delay. |
+| How much are two packs of Panadol? | At the default price of SAR 12 per pack, two packs cost SAR 24. |
+| Where is my order 1002? | The order record shows a delay. |
 | What is the refund deadline? | Open the details and compare the cited policy with the policy browser. |
-| طلبي 1002 تأخر وأبي أسترجع المبلغ | Check the order number, complaint type and refund request before confirming. |
+| Order 1002 is late. Can I request a refund? | Check the order number, complaint type and refund request before confirming. |
 
 **Try changing the data:** Open ☰ → Database, change the Panadol price to SAR 15, then repeat the first question. The total should change to SAR 30 without retraining the model. Edits stay in the current browser tab’s session.
 
@@ -154,12 +315,6 @@ Replace the example model IDs if necessary. The interface uses sample rates in `
 
 | Name | Role | Connect |
 | --- | --- | --- |
-| Anas Almuziel | Developer · مطوّر | [LinkedIn](https://www.linkedin.com/in/anas-almuziel-a891733ab/) |
+| Anas Almuziel | Developer | [LinkedIn](https://www.linkedin.com/in/anas-almuziel-a891733ab/) |
 
-## بالعربية
-
-**دواء** مساعد محادثة لصيدلية افتراضية، طُوّر ضمن مشروع هندسة تطبيقات النماذج اللغوية الكبيرة في أكاديمية سدايا. تقدر تسأل عن سعر منتج أو حالة طلب، وتراجع نص السياسة اللي استند عليها الرد.
-
-جرّب تسأل: **«كم سعر علبتين بنادول؟»** ثم غيّر سعر العلبة من قائمة البيانات وأعد السؤال. بتلاحظ أن الإجمالي يتغيّر حسب بيانات جلستك، بدون ما يتغيّر النموذج.
-
-البيانات والسياسات تجريبية. قائمة المراجعة محاكاة داخل الجلسة، ولا تُرسل الشكاوى إلى موظف حقيقي. المشروع لا يقدّم استشارات طبية.
+[العربية ↑](#arabic)
