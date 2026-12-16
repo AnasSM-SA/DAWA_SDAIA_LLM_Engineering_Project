@@ -317,4 +317,16 @@ Replace the example model IDs if necessary. The interface uses sample rates in `
 | --- | --- | --- |
 | Anas Almuziel | Developer | [LinkedIn](https://www.linkedin.com/in/anas-almuziel-a891733ab/) |
 
+## شكر وتقدير | Acknowledgments
+
+طُوّر هذا المشروع ضمن برنامج هندسة تطبيقات النماذج اللغوية الكبيرة (AE-203) المقدّم من أكاديمية سدايا.
+
+This project was developed as part of the LLM Application Engineering (AE-203) program delivered by SDAIA Academy.
+
+**[أكاديمية سدايا | SDAIA Academy](mailto:Academy@sdaia.gov.sa)**
+
+
+
+
+
 [العربية ↑](#arabic)
