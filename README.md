@@ -323,8 +323,7 @@ Replace the example model IDs if necessary. The interface uses sample rates in `
 
 This project was developed as part of the LLM Application Engineering (AE-203) program delivered by SDAIA Academy.
 
-**[أكاديمية سدايا | SDAIA Academy](mailto:Academy@sdaia.gov.sa)**
-
+[@SDAIAAcademy](https://github.com/SDAIAAcademy)
 
 
 
